@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    background-color: #f2ebe0;
+    color: #11100f;
+    font-family: "Smooch Sans", sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Inconsolata", monospace;
+  font-weight: 99.2;
+  font-variation-settings: "wght" 99.2;
+}
+
+.font-mono-tech {
+  font-family: "Inconsolata", monospace;
+}
+
+.font-editorial {
+  font-family: "Smooch Sans", sans-serif;
+  font-weight: 500;
+}
+
+.bg-dot-paper {
+  background-color: #f2ebe0;
+  background-image: radial-gradient(rgba(17, 16, 15, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes fogDrift {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(1.02);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  72% {
+    opacity: 0.92;
+    transform: translateY(-4px) scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.03);
+  }
+}
+
+.animate-fog-drift {
+  animation: fogDrift 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

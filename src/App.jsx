@@ -1,0 +1,54 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import InkWashHeroBackground from './components/InkWashHeroBackground';
+import Hero from './components/Hero';
+import About from './components/About';
+import Projects from './components/Projects';
+import Library from './components/Library';
+import BottomPillNavbar from './components/BottomPillNavbar';
+import FogOverlay from './components/FogOverlay';
+
+export default function App() {
+  const [fogVisible, setFogVisible] = useState(false);
+  const fogTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (fogTimerRef.current) clearTimeout(fogTimerRef.current);
+    };
+  }, []);
+
+  const handleNavigate = useCallback((sectionId) => {
+    setFogVisible(true);
+    if (fogTimerRef.current) clearTimeout(fogTimerRef.current);
+
+    setTimeout(() => {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 140);
+
+    fogTimerRef.current = setTimeout(() => {
+      setFogVisible(false);
+    }, 650);
+  }, []);
+
+  return (
+    <div className="relative min-h-screen bg-dot-paper text-[#11100F]">
+      <InkWashHeroBackground />
+      <FogOverlay visible={fogVisible} />
+
+      <div className="relative z-10">
+        <Hero />
+
+        <main className="max-w-4xl mx-auto px-6 sm:px-10 space-y-28 sm:space-y-36 pb-40">
+          <About />
+          <Projects />
+          <Library />
+        </main>
+      </div>
+
+      <BottomPillNavbar onNavigate={handleNavigate} />
+    </div>
+  );
+}
