@@ -141,9 +141,9 @@ export const LATEST_READS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { label: 'X', href: 'https://x.com/anshukumar', key: 'x' },
-  { label: 'GitHub', href: 'https://github.com/anshukumar', key: 'github' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/anshukumar', key: 'linkedin' },
-  { label: 'Resume', href: '#resume', key: 'resume' },
-  { label: 'Email', href: 'mailto:anshu@example.com', key: 'email' },
+  { label: 'X', href: 'https://x.com/itsanshu_me', key: 'x' },
+  { label: 'GitHub', href: 'https://github.com/anshux-me', key: 'github' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anshuxme/', key: 'linkedin' },
+  { label: 'Resume', href: 'https://drive.google.com/file/d/1OFy3VFIpjWa-ky3mz1nzCdw59-DDRQ_4/view?usp=drive_link', key: 'resume' },
+  { label: 'Email', href: 'mailto:anshukr384@gmail.com', key: 'email' },
 ];
