@@ -6,6 +6,7 @@ import Projects from './components/Projects';
 import Library from './components/Library';
 import BottomPillNavbar from './components/BottomPillNavbar';
 import FogOverlay from './components/FogOverlay';
+import FloatingScrollbar from './components/FloatingScrollbar';
 
 export default function App() {
   const [fogVisible, setFogVisible] = useState(false);
@@ -49,6 +50,7 @@ export default function App() {
       </div>
 
       <BottomPillNavbar onNavigate={handleNavigate} />
+      <FloatingScrollbar />
     </div>
   );
 }
