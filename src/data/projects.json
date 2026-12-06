@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fluento",
+    "title": "Fluento",
+    "category": "ML",
+    "year": "2024",
+    "summary": "Real-time speech fluency and pronunciation coach powered by acoustic analysis and conversational AI.",
+    "description": "Fluento listens to spoken English in real time, evaluates pacing, filler-word frequency, and phoneme clarity, and delivers calm, actionable feedback without interrupting natural thought.",
+    "tags": ["python", "fastapi", "whisper", "react"],
+    "logo": "fluento",
+    "image": "",
+    "links": {
+      "github": "https://github.com/anshukumar/fluento",
+      "live": ""
+    },
+    "featured": true
+  },
+  {
+    "id": "wastewise",
+    "title": "WasteWise",
+    "category": "ML",
+    "year": "2024",
+    "summary": "Computer-vision waste classification and municipal sorting assistant built for edge deployment.",
+    "description": "Trained on custom multi-class waste imagery, WasteWise identifies recyclable, organic, and hazardous items at low latency and pairs with a lightweight analytics dashboard for collection routes.",
+    "tags": ["pytorch", "opencv", "fastapi", "tailwind"],
+    "logo": "wastewise",
+    "image": "",
+    "links": {
+      "github": "https://github.com/anshukumar/wastewise",
+      "live": ""
+    },
+    "featured": true
+  },
+  {
+    "id": "process-performance-analyzer",
+    "title": "Process Performance Analyzer",
+    "category": "Web Development",
+    "year": "2024",
+    "summary": "Lightweight system telemetry and bottleneck inspector for local and containerized workloads.",
+    "description": "Captures CPU, memory, and I/O traces over time, surfacing anomalous spikes and thread contention in a quiet, high-contrast timeline interface.",
+    "tags": ["typescript", "react", "node.js", "websockets"],
+    "logo": "process-performance-analyzer",
+    "image": "",
+    "links": {
+      "github": "https://github.com/anshukumar/process-performance-analyzer",
+      "live": ""
+    },
+    "featured": true
+  },
+  {
+    "id": "gesture-flow",
+    "title": "Gesture Flow",
+    "category": "ML",
+    "year": "2023",
+    "summary": "Touchless desktop navigation and presentation controller driven by webcam hand-landmark tracking.",
+    "description": "Uses MediaPipe hand landmarks and temporal smoothing to map natural hand gestures to OS-level shortcuts, window switching, and slide controls with minimal CPU overhead.",
+    "tags": ["python", "mediapipe", "opencv"],
+    "logo": "gesture-flow",
+    "image": "",
+    "links": {
+      "github": "https://github.com/anshukumar/gesture-flow",
+      "live": ""
+    },
+    "featured": false
+  },
+  {
+    "id": "revive",
+    "title": "Revive",
+    "category": "Web Development",
+    "year": "2023",
+    "summary": "Minimalist habit and recovery tracker designed around calm daily check-ins and streak resilience.",
+    "description": "Built to replace noisy gamified trackers with an ink-on-paper journal feel, featuring keyboard-first logging, weekly reflection prompts, and offline-first local storage.",
+    "tags": ["react", "tailwind", "indexeddb"],
+    "logo": "revive",
+    "image": "",
+    "links": {
+      "github": "https://github.com/anshukumar/revive",
+      "live": ""
+    },
+    "featured": false
+  },
+  {
+    "id": "decibel-detect",
+    "title": "Decibel Detect",
+    "category": "Others",
+    "year": "2023",
+    "summary": "Ambient noise-level monitor and acoustic threshold alerter for quiet study and studio spaces.",
+    "description": "Samples microphone RMS levels in the browser via the Web Audio API, plots rolling decibel curves, and gently flags sustained noise above configurable thresholds.",
+    "tags": ["javascript", "web-audio-api", "canvas"],
+    "logo": "decibel-detect",
+    "image": "",
+    "links": {
+      "github": "https://github.com/anshukumar/decibel-detect",
+      "live": ""
+    },
+    "featured": false
+  }
+]

@@ -16,6 +16,9 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
+  const githubUrl = project.links?.github || project.github;
+  const liveUrl = project.links?.live;
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#11100F]/70 backdrop-blur-sm"
@@ -30,7 +33,15 @@ export default function ProjectModal({ project, onClose }) {
       >
         {/* Dark Header Banner */}
         <div className="relative bg-[#141312] px-6 sm:px-8 py-10 flex items-center justify-center border-b border-white/10">
-          <ProjectLogo id={project.id} className="w-20 h-20" />
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="max-h-40 rounded-xl object-cover"
+            />
+          ) : (
+            <ProjectLogo id={project.logo || project.id} className="w-20 h-20" />
+          )}
           <button
             type="button"
             onClick={onClose}
@@ -67,7 +78,7 @@ export default function ProjectModal({ project, onClose }) {
             ))}
           </div>
 
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
@@ -75,14 +86,26 @@ export default function ProjectModal({ project, onClose }) {
             >
               Close
             </button>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="font-editorial text-lg tracking-wide px-5 py-2 rounded-full bg-[#141312] text-[#EDE6DA] hover:bg-[#C86442] transition-colors"
-            >
-              View on GitHub ↗
-            </a>
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-editorial text-lg tracking-wide px-5 py-2 rounded-full border border-[#141312] text-[#141312] hover:bg-[#141312] hover:text-[#EDE6DA] transition-colors"
+              >
+                Live Demo ↗
+              </a>
+            )}
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-editorial text-lg tracking-wide px-5 py-2 rounded-full bg-[#141312] text-[#EDE6DA] hover:bg-[#C86442] transition-colors"
+              >
+                View on GitHub ↗
+              </a>
+            )}
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolio';
+import { PROJECT_CATEGORIES } from '../data/portfolio';
+import projectsData from '../data/projects.json';
 import ProjectLogo from './ProjectLogo';
 import ProjectModal from './ProjectModal';
 
@@ -9,8 +10,8 @@ export default function Projects() {
 
   const filteredProjects =
     selectedCategory === 'All Projects'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === selectedCategory);
+      ? projectsData
+      : projectsData.filter((p) => p.category === selectedCategory);
 
   const handleCardKeyDown = (e, project) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -64,9 +65,17 @@ export default function Projects() {
             onKeyDown={(e) => handleCardKeyDown(e, project)}
             className="group flex flex-col sm:flex-row gap-5 sm:gap-7 p-4 sm:p-5 rounded-3xl bg-[#F7F2E8] border border-[#E2D9C9] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(17,16,15,0.06)] transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C86442]"
           >
-            {/* Left Logo Slot */}
-            <div className="sm:w-56 shrink-0 aspect-[16/10] rounded-2xl bg-[#141312] border border-white/10 flex items-center justify-center">
-              <ProjectLogo id={project.id} className="w-14 h-14" />
+            {/* Left Thumbnail / Logo Slot */}
+            <div className="sm:w-56 shrink-0 aspect-[16/10] rounded-2xl bg-[#141312] border border-white/10 overflow-hidden flex items-center justify-center">
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <ProjectLogo id={project.logo || project.id} className="w-14 h-14" />
+              )}
             </div>
 
             {/* Right Content Slot */}

@@ -23,10 +23,28 @@
   font-weight: 500;
 }
 
+.font-serif-hero {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+.font-handwriting {
+  font-family: "Caveat", cursive;
+}
+
 .bg-dot-paper {
   background-color: #f2ebe0;
   background-image: radial-gradient(rgba(17, 16, 15, 0.11) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes fogDrift {
@@ -50,4 +68,22 @@
 
 .animate-fog-drift {
   animation: fogDrift 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-stroke {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: drawStroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.animate-draw-stroke-delayed {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: drawStroke 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
 }

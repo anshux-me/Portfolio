@@ -29,11 +29,21 @@ export default function About() {
           </div>
         </div>
 
-        <p className="font-editorial text-[22px] sm:text-[25px] leading-snug tracking-wide text-[#EDE6DA]/95 max-w-3xl mb-10">
-          I&apos;m Anshu Kumar, a software developer and machine learning engineer
-          focused on building fast, thoughtful tools—from real-time speech and
-          vision pipelines to clean, distraction-free web interfaces.
-        </p>
+        <div className="space-y-5 max-w-3xl mb-10">
+          <p className="font-editorial text-[22px] sm:text-[25px] leading-snug tracking-wide text-[#EDE6DA]/95">
+            I&apos;m Anshu — a Developer and ML Engineer working at the
+            intersection of Data Science, Machine Learning, and Full Stack
+            Development. Whether I&apos;m architecting intelligent backends,
+            training models, or crafting seamless user experiences, I focus on
+            turning complex ideas into calm, reliable systems.
+          </p>
+          <p className="font-editorial text-[22px] sm:text-[25px] leading-snug tracking-wide text-[#A9A196]">
+            I believe the best products are born from curiosity and steady
+            iteration — and that&apos;s how I approach every project I touch. I
+            don&apos;t just write code; I engineer solutions that genuinely make
+            sense.
+          </p>
+        </div>
 
         <div>
           <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#8E7F70] mb-4">
