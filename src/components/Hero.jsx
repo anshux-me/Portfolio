@@ -30,11 +30,16 @@ export default function Hero() {
         <button
           type="button"
           onClick={scrollToTop}
-          className="font-display text-2xl sm:text-[26px] tracking-tight text-[#11100F] hover:text-[#B85D3B] transition-colors duration-300 cursor-pointer"
+          aria-label="Back to top"
+          className="group flex items-center cursor-pointer"
         >
-          anshu.
+          <img
+            src="/logo.png"
+            alt="Anshu Kumar logo"
+            className="w-9 h-9 sm:w-10 sm:h-10 object-contain mix-blend-multiply transition-transform duration-300 group-hover:rotate-12 group-hover:scale-105"
+          />
         </button>
-        <span className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#8E7F70]">
+        <span className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#5E665D]">
           Vol. 02
         </span>
       </header>
@@ -93,7 +98,7 @@ export default function Hero() {
           </svg>
 
           {/* Main Wordmark */}
-          <h1 className="font-serif-hero text-[68px] sm:text-[108px] md:text-[136px] leading-none tracking-tight text-[#141312]">
+          <h1 className="font-serif-hero text-[68px] sm:text-[108px] md:text-[136px] leading-none tracking-tight text-[#151916]">
             Portfolio
           </h1>
 
@@ -133,7 +138,7 @@ export default function Hero() {
                   className="animate-draw-stroke-delayed"
                 />
               </svg>
-              <span className="relative z-10 font-editorial text-lg sm:text-xl tracking-wider px-4 py-1 rounded-full border border-[#141312]/80 bg-[#F7F2E8]/75 backdrop-blur-sm text-[#141312]">
+              <span className="relative z-10 font-editorial text-lg sm:text-xl tracking-wider px-4 py-1 rounded-full border border-[#181D1A]/80 bg-[#EFF1EB]/75 backdrop-blur-sm text-[#151916]">
                 Developer &amp; ML Engineer
               </span>
             </div>
@@ -146,7 +151,7 @@ export default function Hero() {
         <span className="font-editorial text-lg sm:text-xl tracking-wider text-[#5E5448]">
           Scroll to explore
         </span>
-        <span className="font-mono-tech text-xs sm:text-sm tracking-[0.22em] uppercase text-[#8E7F70]">
+        <span className="font-mono-tech text-xs sm:text-sm tracking-[0.22em] uppercase text-[#5E665D]">
           INDIA
         </span>
       </div>

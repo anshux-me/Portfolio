@@ -75,10 +75,10 @@ export default function Library() {
   return (
     <section id="library" className="scroll-mt-24">
       <div className="mb-8">
-        <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#8E7F70] mb-2">
+        <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#5E665D] mb-2">
           03 / READING
         </p>
-        <h2 className="font-display text-4xl sm:text-5xl text-[#11100F] tracking-tight">
+        <h2 className="font-display text-4xl sm:text-5xl text-[#151916] tracking-tight">
           Library
         </h2>
       </div>
@@ -86,21 +86,21 @@ export default function Library() {
       {/* Top Bento Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         {/* Currently Reading */}
-        <div className="md:col-span-2 rounded-3xl bg-[#F7F2E8] border border-[#E2D9C9] p-6 sm:p-7 flex flex-col justify-between">
+        <div className="md:col-span-2 rounded-3xl bg-[#EFF1EB] border border-[#D1D6C9] p-6 sm:p-7 flex flex-col justify-between">
           <div className="flex items-center gap-2.5 mb-4">
             <span className="w-2.5 h-2.5 rounded-full bg-[#C86442] animate-pulse" />
-            <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#8E7F70]">
+            <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#5E665D]">
               CURRENTLY READING
             </span>
           </div>
 
           {currentlyReading && (
             <div>
-              <h3 className="font-display text-3xl text-[#11100F] mb-1">
+              <h3 className="font-display text-3xl text-[#151916] mb-1">
                 {currentlyReading.title || currentlyReading.id}
               </h3>
               {currentlyReading.author && (
-                <p className="font-editorial text-lg tracking-wider text-[#8E7F70] mb-3">
+                <p className="font-editorial text-lg tracking-wider text-[#5E665D] mb-3">
                   {currentlyReading.author}
                 </p>
               )}
@@ -113,8 +113,8 @@ export default function Library() {
         </div>
 
         {/* Reading Log */}
-        <div className="md:col-span-1 rounded-3xl bg-[#141312] border border-white/10 p-6 sm:p-7 flex flex-col justify-between">
-          <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#8E7F70]">
+        <div className="md:col-span-1 rounded-3xl bg-[#181D1A] border border-white/10 p-6 sm:p-7 flex flex-col justify-between">
+          <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#9FA89E]">
             READING LOG
           </span>
 
@@ -132,7 +132,7 @@ export default function Library() {
 
       {/* Horizontally Scrollable Book Shelf */}
       <div className="mb-8">
-        <p className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#8E7F70] mb-4">
+        <p className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#5E665D] mb-4">
           BOOK SHELF
         </p>
 
@@ -156,9 +156,9 @@ export default function Library() {
             aria-valuemax={100}
             aria-valuenow={Math.round(scrollProgress * 100)}
             onClick={handleTrackClick}
-            className="relative flex-1 h-[1.5px] bg-[#141312]/15 cursor-pointer py-2 -my-2 bg-clip-content"
+            className="relative flex-1 h-[1.5px] bg-[#181D1A]/15 cursor-pointer py-2 -my-2 bg-clip-content"
           >
-            <div className="w-full h-[1.5px] bg-[#141312]/15 relative">
+            <div className="w-full h-[1.5px] bg-[#181D1A]/15 relative">
               <div
                 className="absolute top-0 left-0 h-[1.5px] bg-[#B85D3B] transition-all duration-150"
                 style={{ width: `${Math.max(8, scrollProgress * 100)}%` }}
@@ -173,8 +173,8 @@ export default function Library() {
               disabled={!canScrollPrev}
               className={`font-mono-tech text-xs tracking-[0.22em] uppercase transition-colors ${
                 canScrollPrev
-                  ? 'text-[#11100F] hover:text-[#B85D3B] cursor-pointer'
-                  : 'text-[#8E7F70]/40 cursor-default'
+                  ? 'text-[#151916] hover:text-[#C86442] cursor-pointer'
+                  : 'text-[#5E665D]/40 cursor-default'
               }`}
             >
               ← PREV
@@ -185,8 +185,8 @@ export default function Library() {
               disabled={!canScrollNext}
               className={`font-mono-tech text-xs tracking-[0.22em] uppercase transition-colors ${
                 canScrollNext
-                  ? 'text-[#11100F] hover:text-[#B85D3B] cursor-pointer'
-                  : 'text-[#8E7F70]/40 cursor-default'
+                  ? 'text-[#151916] hover:text-[#C86442] cursor-pointer'
+                  : 'text-[#5E665D]/40 cursor-default'
               }`}
             >
               NEXT →
@@ -197,19 +197,19 @@ export default function Library() {
 
       {/* Recommendation Box */}
       <form onSubmit={handleSubmit} className="relative">
-        <div className="flex items-center rounded-full bg-[#F7F2E8] border border-[#E2D9C9] p-1.5 pl-5 focus-within:border-[#8E7F70] transition-colors">
+        <div className="flex items-center rounded-full bg-[#EFF1EB] border border-[#D1D6C9] p-1.5 pl-5 focus-within:border-[#5E665D] transition-colors">
           <input
             type="text"
             value={recommendation}
             onChange={(e) => setRecommendation(e.target.value)}
             placeholder="recommend me a book or article"
             aria-label="Recommend a book or article"
-            className="w-full bg-transparent font-editorial text-xl tracking-wide text-[#11100F] placeholder:text-[#8E7F70] focus:outline-none"
+            className="w-full bg-transparent font-editorial text-xl tracking-wide text-[#151916] placeholder:text-[#5E665D] focus:outline-none"
           />
           <button
             type="submit"
             aria-label="Submit recommendation"
-            className="w-10 h-10 shrink-0 rounded-full bg-[#141312] hover:bg-[#C86442] text-[#EDE6DA] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+            className="w-10 h-10 shrink-0 rounded-full bg-[#181D1A] hover:bg-[#C86442] text-[#E6EAE2] flex items-center justify-center transition-colors duration-200 cursor-pointer"
           >
             {submitted ? (
               <Check className="w-4 h-4" />

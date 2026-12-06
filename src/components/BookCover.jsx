@@ -2,20 +2,20 @@ import { useState } from 'react';
 
 const TONE_STYLES = [
   {
-    bg: 'bg-[#141312]',
+    bg: 'bg-[#181D1A]',
     title: 'text-[#EDE6DA]',
     author: 'text-[#A9A196]',
     accent: 'bg-[#C86442]',
   },
   {
     bg: 'bg-[#C86442]',
-    title: 'text-[#F7F2E8]',
-    author: 'text-[#F2EBE0]/80',
-    accent: 'bg-[#141312]',
+    title: 'text-[#EFF1EB]',
+    author: 'text-[#E6E9E1]/80',
+    accent: 'bg-[#181D1A]',
   },
   {
-    bg: 'bg-[#E2D9C9]',
-    title: 'text-[#11100F]',
+    bg: 'bg-[#D1D6C9]',
+    title: 'text-[#151916]',
     author: 'text-[#5E5448]',
     accent: 'bg-[#B85D3B]',
   },
@@ -39,7 +39,7 @@ export default function BookCover({ book, index = 0 }) {
       {...wrapperProps}
       className="group block snap-start shrink-0 w-[72%] sm:w-[46%] md:w-[calc((100%-40px)/3)]"
     >
-      <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-[#E2D9C9]/80 bg-[#F7F2E8] shadow-sm group-hover:-translate-y-1 group-hover:shadow-md transition-all duration-300">
+      <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-[#D1D6C9]/80 bg-[#EFF1EB] shadow-sm group-hover:-translate-y-1 group-hover:shadow-md transition-all duration-300">
         {hasCover ? (
           <img
             src={coverSrc}
@@ -65,7 +65,7 @@ export default function BookCover({ book, index = 0 }) {
         )}
 
         {isPaused && (
-          <span className="absolute top-3 right-3 font-mono-tech text-[11px] tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-[#141312]/80 text-[#EDE6DA] backdrop-blur-sm border border-white/10">
+          <span className="absolute top-3 right-3 font-mono-tech text-[11px] tracking-[0.16em] uppercase px-2.5 py-0.5 rounded-full bg-[#181D1A]/80 text-[#E6EAE2] backdrop-blur-sm border border-white/10">
             Paused
           </span>
         )}

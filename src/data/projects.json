@@ -5,7 +5,13 @@
     "category": "ML",
     "year": "2024",
     "summary": "Real-time speech fluency and pronunciation coach powered by acoustic analysis and conversational AI.",
-    "description": "Fluento listens to spoken English in real time, evaluates pacing, filler-word frequency, and phoneme clarity, and delivers calm, actionable feedback without interrupting natural thought.",
+    "overview": "Fluento listens to spoken English in real time, evaluates pacing, filler-word frequency, and phoneme clarity, and delivers calm, actionable feedback without interrupting natural thought.",
+    "highlights": [
+      "Streaming Whisper-based transcription with sub-second acoustic chunking.",
+      "Automated filler-word, pause-ratio, and speech-rate telemetry per session.",
+      "Non-intrusive post-turn feedback cards designed to preserve speaking flow."
+    ],
+    "architecture": "Browser WebRTC audio stream -> FastAPI WebSocket ingestion -> Whisper + prosody feature extractor -> React feedback timeline.",
     "tags": ["python", "fastapi", "whisper", "react"],
     "logo": "fluento",
     "image": "",
@@ -21,7 +27,13 @@
     "category": "ML",
     "year": "2024",
     "summary": "Computer-vision waste classification and municipal sorting assistant built for edge deployment.",
-    "description": "Trained on custom multi-class waste imagery, WasteWise identifies recyclable, organic, and hazardous items at low latency and pairs with a lightweight analytics dashboard for collection routes.",
+    "overview": "Trained on custom multi-class waste imagery, WasteWise identifies recyclable, organic, and hazardous items at low latency and pairs with a lightweight analytics dashboard for collection routes.",
+    "highlights": [
+      "Fine-tuned PyTorch vision backbone quantized for low-latency edge inference.",
+      "Multi-class confidence thresholding to flag ambiguous items for manual review.",
+      "Route-level contamination analytics aggregated in a lightweight web dashboard."
+    ],
+    "architecture": "Camera frame capture -> OpenCV preprocessing -> Quantized PyTorch classifier -> FastAPI REST/telemetry -> Tailwind dashboard.",
     "tags": ["pytorch", "opencv", "fastapi", "tailwind"],
     "logo": "wastewise",
     "image": "",
@@ -37,7 +49,13 @@
     "category": "Web Development",
     "year": "2024",
     "summary": "Lightweight system telemetry and bottleneck inspector for local and containerized workloads.",
-    "description": "Captures CPU, memory, and I/O traces over time, surfacing anomalous spikes and thread contention in a quiet, high-contrast timeline interface.",
+    "overview": "Captures CPU, memory, and I/O traces over time, surfacing anomalous spikes and thread contention in a quiet, high-contrast timeline interface.",
+    "highlights": [
+      "Low-overhead process sampling over WebSockets with configurable polling intervals.",
+      "Interactive timeline scrubber highlighting CPU/memory spikes and I/O stalls.",
+      "Zero-config support for both host processes and containerized cgroup metrics."
+    ],
+    "architecture": "Node.js procfs/cgroup collector -> WebSocket stream -> React + TypeScript ring-buffer store -> Canvas timeline renderer.",
     "tags": ["typescript", "react", "node.js", "websockets"],
     "logo": "process-performance-analyzer",
     "image": "",
@@ -53,7 +71,13 @@
     "category": "ML",
     "year": "2023",
     "summary": "Touchless desktop navigation and presentation controller driven by webcam hand-landmark tracking.",
-    "description": "Uses MediaPipe hand landmarks and temporal smoothing to map natural hand gestures to OS-level shortcuts, window switching, and slide controls with minimal CPU overhead.",
+    "overview": "Uses MediaPipe hand landmarks and temporal smoothing to map natural hand gestures to OS-level shortcuts, window switching, and slide controls with minimal CPU overhead.",
+    "highlights": [
+      "21-point hand-landmark tracking with exponential moving average jitter suppression.",
+      "Debounce state machine preventing accidental triggers during natural hand movement.",
+      "Customizable gesture-to-hotkey profiles for presentations and desktop navigation."
+    ],
+    "architecture": "OpenCV webcam feed -> MediaPipe Hands -> Temporal smoothing & gesture FSM -> OS hotkey dispatcher.",
     "tags": ["python", "mediapipe", "opencv"],
     "logo": "gesture-flow",
     "image": "",
@@ -69,7 +93,13 @@
     "category": "Web Development",
     "year": "2023",
     "summary": "Minimalist habit and recovery tracker designed around calm daily check-ins and streak resilience.",
-    "description": "Built to replace noisy gamified trackers with an ink-on-paper journal feel, featuring keyboard-first logging, weekly reflection prompts, and offline-first local storage.",
+    "overview": "Built to replace noisy gamified trackers with an ink-on-paper journal feel, featuring keyboard-first logging, weekly reflection prompts, and offline-first local storage.",
+    "highlights": [
+      "100% offline-first persistence via IndexedDB with instant optimistic UI updates.",
+      "Keyboard-first daily check-in flow with zero notifications or streak-shaming.",
+      "Weekly reflection prompts and exportable JSON/Markdown habit logs."
+    ],
+    "architecture": "React UI -> Custom IndexedDB persistence layer -> Offline service-worker cache -> Markdown/JSON exporter.",
     "tags": ["react", "tailwind", "indexeddb"],
     "logo": "revive",
     "image": "",
@@ -85,7 +115,13 @@
     "category": "Others",
     "year": "2023",
     "summary": "Ambient noise-level monitor and acoustic threshold alerter for quiet study and studio spaces.",
-    "description": "Samples microphone RMS levels in the browser via the Web Audio API, plots rolling decibel curves, and gently flags sustained noise above configurable thresholds.",
+    "overview": "Samples microphone RMS levels in the browser via the Web Audio API, plots rolling decibel curves, and gently flags sustained noise above configurable thresholds.",
+    "highlights": [
+      "Real-time Web Audio API AnalyserNode RMS-to-dB calculation in-browser.",
+      "60fps HTML5 Canvas rolling waveform and threshold-breach indicator.",
+      "Zero audio leaves the device—all signal processing runs locally."
+    ],
+    "architecture": "MediaDevices mic stream -> Web Audio AnalyserNode -> RMS/dB calculator -> Canvas rolling plot & threshold alerter.",
     "tags": ["javascript", "web-audio-api", "canvas"],
     "logo": "decibel-detect",
     "image": "",

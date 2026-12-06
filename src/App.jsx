@@ -34,7 +34,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-dot-paper text-[#11100F]">
+    <div className="relative min-h-screen bg-washi-paper text-[#151916]">
       <InkWashHeroBackground />
       <FogOverlay visible={fogVisible} />
 

@@ -32,8 +32,8 @@ export default function InkWashHeroBackground() {
         alt=""
         className="w-full h-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F2EBE0]/20 via-transparent to-[#F2EBE0]" />
-      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#F2EBE0] via-[#F2EBE0]/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#E6E9E1]/20 via-transparent to-[#E6E9E1]" />
+      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#E6E9E1] via-[#E6E9E1]/80 to-transparent" />
     </div>
   );
 }

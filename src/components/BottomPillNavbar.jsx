@@ -100,7 +100,7 @@ export default function BottomPillNavbar({ onNavigate }) {
                 onClick={() => handleSectionClick(item.id)}
                 className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-left text-[#EDE6DA] hover:bg-white/10 hover:text-[#C86442] transition-colors cursor-pointer"
               >
-                <span className="font-mono-tech text-xs text-[#8E7F70]">
+                <span className="font-mono-tech text-xs text-[#9FA89E]">
                   {item.num}
                 </span>
                 <span className="font-editorial text-xl tracking-wide">
@@ -135,7 +135,7 @@ export default function BottomPillNavbar({ onNavigate }) {
                   onClick={() => setMode('pill')}
                   className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-[#EDE6DA] hover:bg-white/10 hover:text-[#C86442] transition-colors"
                 >
-                  <Icon className="w-4 h-4 text-[#8E7F70]" />
+                  <Icon className="w-4 h-4 text-[#9FA89E]" />
                   <span className="font-editorial text-xl tracking-wide">
                     {item.label}
                   </span>

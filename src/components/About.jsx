@@ -3,10 +3,10 @@ import { QUICK_LINKS, SKILLS } from '../data/portfolio';
 export default function About() {
   return (
     <section id="about" className="scroll-mt-24">
-      <div className="rounded-3xl bg-[#141312] border border-white/10 px-6 sm:px-10 py-10 sm:py-12 shadow-[0_20px_50px_rgba(17,16,15,0.12)]">
+      <div className="rounded-3xl bg-[#181D1A] border border-white/10 px-6 sm:px-10 py-10 sm:py-12 shadow-[0_20px_50px_rgba(21,25,22,0.12)]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#8E7F70] mb-2">
+            <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#9FA89E] mb-2">
               01 / PROFILE
             </p>
             <h2 className="font-display text-4xl sm:text-5xl text-[#EDE6DA] tracking-tight">
@@ -46,7 +46,7 @@ export default function About() {
         </div>
 
         <div>
-          <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#8E7F70] mb-4">
+          <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#9FA89E] mb-4">
             TECHNICAL TOOLKIT
           </p>
 
