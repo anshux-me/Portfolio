@@ -1,9 +1,36 @@
 [
   {
+    "id": "Stryde",
+    "title": "Stryde",
+    "category": "ML",
+    "year": "2026",
+    "summary": "Football match gameplay analysis tool with different parameters.",
+    "overview": "Fluento listens to spoken English in real time, evaluates pacing, filler-word frequency, and phoneme clarity, and delivers calm, actionable feedback without interrupting natural thought.",
+    "highlights": [
+      "Streaming Whisper-based transcription with sub-second acoustic chunking.",
+      "Automated filler-word, pause-ratio, and speech-rate telemetry per session.",
+      "Non-intrusive post-turn feedback cards designed to preserve speaking flow."
+    ],
+    "architecture": "Browser WebRTC audio stream -> FastAPI WebSocket ingestion -> Whisper + prosody feature extractor -> React feedback timeline.",
+    "tags": [
+      "python",
+      "fastapi",
+      "whisper",
+      "react"
+    ],
+    "logo": "fluento",
+    "image": "",
+    "links": {
+      "github": "https://github.com/DiaLabs/Stryde",
+      "live": "https://stryde.dialabs.tech/"
+    },
+    "featured": true
+  },
+  {
     "id": "fluento",
     "title": "Fluento",
     "category": "ML",
-    "year": "2024",
+    "year": "2026",
     "summary": "Real-time speech fluency and pronunciation coach powered by acoustic analysis and conversational AI.",
     "overview": "Fluento listens to spoken English in real time, evaluates pacing, filler-word frequency, and phoneme clarity, and delivers calm, actionable feedback without interrupting natural thought.",
     "highlights": [
@@ -12,12 +39,17 @@
       "Non-intrusive post-turn feedback cards designed to preserve speaking flow."
     ],
     "architecture": "Browser WebRTC audio stream -> FastAPI WebSocket ingestion -> Whisper + prosody feature extractor -> React feedback timeline.",
-    "tags": ["python", "fastapi", "whisper", "react"],
+    "tags": [
+      "python",
+      "fastapi",
+      "whisper",
+      "react"
+    ],
     "logo": "fluento",
     "image": "",
     "links": {
-      "github": "https://github.com/anshukumar/fluento",
-      "live": ""
+      "github": "https://github.com/anshux-me/Fluento-frontend",
+      "live": "https://fluento-converse.vercel.app/"
     },
     "featured": true
   },
@@ -34,12 +66,17 @@
       "Route-level contamination analytics aggregated in a lightweight web dashboard."
     ],
     "architecture": "Camera frame capture -> OpenCV preprocessing -> Quantized PyTorch classifier -> FastAPI REST/telemetry -> Tailwind dashboard.",
-    "tags": ["pytorch", "opencv", "fastapi", "tailwind"],
+    "tags": [
+      "pytorch",
+      "opencv",
+      "fastapi",
+      "tailwind"
+    ],
     "logo": "wastewise",
     "image": "",
     "links": {
-      "github": "https://github.com/anshukumar/wastewise",
-      "live": ""
+      "github": "https://github.com/anshux-me/WasteWise",
+      "live": "https://waste-wise-swart-nu.vercel.app/"
     },
     "featured": true
   },
@@ -56,7 +93,12 @@
       "Zero-config support for both host processes and containerized cgroup metrics."
     ],
     "architecture": "Node.js procfs/cgroup collector -> WebSocket stream -> React + TypeScript ring-buffer store -> Canvas timeline renderer.",
-    "tags": ["typescript", "react", "node.js", "websockets"],
+    "tags": [
+      "typescript",
+      "react",
+      "node.js",
+      "websockets"
+    ],
     "logo": "process-performance-analyzer",
     "image": "",
     "links": {
@@ -64,28 +106,6 @@
       "live": ""
     },
     "featured": true
-  },
-  {
-    "id": "gesture-flow",
-    "title": "Gesture Flow",
-    "category": "ML",
-    "year": "2023",
-    "summary": "Touchless desktop navigation and presentation controller driven by webcam hand-landmark tracking.",
-    "overview": "Uses MediaPipe hand landmarks and temporal smoothing to map natural hand gestures to OS-level shortcuts, window switching, and slide controls with minimal CPU overhead.",
-    "highlights": [
-      "21-point hand-landmark tracking with exponential moving average jitter suppression.",
-      "Debounce state machine preventing accidental triggers during natural hand movement.",
-      "Customizable gesture-to-hotkey profiles for presentations and desktop navigation."
-    ],
-    "architecture": "OpenCV webcam feed -> MediaPipe Hands -> Temporal smoothing & gesture FSM -> OS hotkey dispatcher.",
-    "tags": ["python", "mediapipe", "opencv"],
-    "logo": "gesture-flow",
-    "image": "",
-    "links": {
-      "github": "https://github.com/anshukumar/gesture-flow",
-      "live": ""
-    },
-    "featured": false
   },
   {
     "id": "revive",
@@ -100,12 +120,16 @@
       "Weekly reflection prompts and exportable JSON/Markdown habit logs."
     ],
     "architecture": "React UI -> Custom IndexedDB persistence layer -> Offline service-worker cache -> Markdown/JSON exporter.",
-    "tags": ["react", "tailwind", "indexeddb"],
+    "tags": [
+      "react",
+      "tailwind",
+      "indexeddb"
+    ],
     "logo": "revive",
     "image": "",
     "links": {
-      "github": "https://github.com/anshukumar/revive",
-      "live": ""
+      "github": "https://github.com/anshux-me/REVIVE-2.0",
+      "live": "https://anshux-me.github.io/REVIVE-2.0/"
     },
     "featured": false
   },
@@ -122,7 +146,11 @@
       "Zero audio leaves the device—all signal processing runs locally."
     ],
     "architecture": "MediaDevices mic stream -> Web Audio AnalyserNode -> RMS/dB calculator -> Canvas rolling plot & threshold alerter.",
-    "tags": ["javascript", "web-audio-api", "canvas"],
+    "tags": [
+      "javascript",
+      "web-audio-api",
+      "canvas"
+    ],
     "logo": "decibel-detect",
     "image": "",
     "links": {
