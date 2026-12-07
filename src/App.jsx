@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import Library from './components/Library';
+import ContactSection from './components/ContactSection';
 import BottomPillNavbar from './components/BottomPillNavbar';
 import FogOverlay from './components/FogOverlay';
 import FloatingScrollbar from './components/FloatingScrollbar';
@@ -46,6 +47,7 @@ export default function App() {
           <About />
           <Projects />
           <Library />
+          <ContactSection />
         </main>
       </div>
 

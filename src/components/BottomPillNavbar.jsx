@@ -17,6 +17,7 @@ const NAV_SECTIONS = [
   { num: '2', label: 'About', id: 'about' },
   { num: '3', label: 'Projects', id: 'projects' },
   { num: '4', label: 'Library', id: 'library' },
+  { num: '5', label: 'Contact', id: 'contact' },
 ];
 
 const SOCIAL_ICONS = {
