@@ -6,57 +6,61 @@ import BookCover from './BookCover';
 export default function Library() {
   const [recommendation, setRecommendation] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
   const timerRef = useRef(null);
   const shelfRef = useRef(null);
+  const dragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
 
   const books = booksData.books || [];
   const totalRead = booksData.totalRead ?? books.length;
   const currentlyReading =
     books.find((b) => b.status?.toLowerCase() === 'reading') || books[0];
+  const readingProgress =
+    typeof currentlyReading?.progress === 'number'
+      ? Math.min(100, Math.max(0, currentlyReading.progress))
+      : 45;
 
-  const updateScrollState = useCallback(() => {
+  const updateScrollEdges = useCallback(() => {
     const el = shelfRef.current;
     if (!el) return;
     const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 0) {
-      setScrollProgress(0);
-      setCanScrollPrev(false);
-      setCanScrollNext(false);
-      return;
-    }
-    const current = el.scrollLeft;
-    setScrollProgress(Math.min(1, Math.max(0, current / maxScroll)));
-    setCanScrollPrev(current > 4);
-    setCanScrollNext(current < maxScroll - 4);
+    setAtStart(el.scrollLeft <= 4);
+    setAtEnd(maxScroll <= 0 || el.scrollLeft >= maxScroll - 4);
   }, []);
 
   useEffect(() => {
-    updateScrollState();
-    window.addEventListener('resize', updateScrollState);
+    updateScrollEdges();
+    window.addEventListener('resize', updateScrollEdges);
     return () => {
-      window.removeEventListener('resize', updateScrollState);
+      window.removeEventListener('resize', updateScrollEdges);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [updateScrollState]);
+  }, [updateScrollEdges]);
 
-  const scrollShelfBy = (direction) => {
+  const handleMouseDown = (e) => {
     const el = shelfRef.current;
     if (!el) return;
-    const step = el.clientWidth * 0.85;
-    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+    dragState.current = {
+      isDown: true,
+      startX: e.pageX - el.offsetLeft,
+      scrollLeft: el.scrollLeft,
+    };
   };
 
-  const handleTrackClick = (e) => {
+  const handleMouseMove = (e) => {
+    if (!dragState.current.isDown) return;
     const el = shelfRef.current;
     if (!el) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    el.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' });
+    e.preventDefault();
+    const x = e.pageX - el.offsetLeft;
+    const walk = (x - dragState.current.startX) * 1.4;
+    el.scrollLeft = dragState.current.scrollLeft - walk;
+  };
+
+  const stopDragging = () => {
+    dragState.current.isDown = false;
   };
 
   const handleSubmit = (e) => {
@@ -73,9 +77,9 @@ export default function Library() {
   };
 
   return (
-    <section id="library" className="scroll-mt-24">
+    <section id="library" className="scroll-mt-24 pb-[100px]">
       <div className="mb-8">
-        <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#5E665D] mb-2">
+        <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#485048] mb-2">
           03 / READING
         </p>
         <h2 className="font-display text-4xl sm:text-5xl text-[#151916] tracking-tight">
@@ -84,37 +88,41 @@ export default function Library() {
       </div>
 
       {/* Top Bento Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-        {/* Currently Reading */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        {/* Currently Reading Card */}
         <div className="md:col-span-2 rounded-3xl bg-[#EFF1EB] border border-[#D1D6C9] p-6 sm:p-7 flex flex-col justify-between">
-          <div className="flex items-center gap-2.5 mb-4">
+          <div className="flex items-center gap-2.5 mb-5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#C86442] animate-pulse" />
-            <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#5E665D]">
+            <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#485048]">
               CURRENTLY READING
             </span>
           </div>
 
           {currentlyReading && (
-            <div>
-              <h3 className="font-display text-3xl text-[#151916] mb-1">
-                {currentlyReading.title || currentlyReading.id}
-              </h3>
-              {currentlyReading.author && (
-                <p className="font-editorial text-lg tracking-wider text-[#5E665D] mb-3">
-                  {currentlyReading.author}
-                </p>
+            <div className="flex items-center gap-5">
+              {(currentlyReading.cover || currentlyReading.image) && (
+                <img
+                  src={currentlyReading.cover || currentlyReading.image}
+                  alt={currentlyReading.title || currentlyReading.id}
+                  loading="lazy"
+                  className="w-16 sm:w-20 h-auto rounded-lg shadow-sm shrink-0"
+                />
               )}
-              <p className="font-editorial text-xl leading-snug tracking-wide text-[#3A3530]">
-                {currentlyReading.note ||
-                  'A quiet reminder to slow down, let minor friction pass, and focus energy on what actually compounds.'}
-              </p>
+              <div className="flex-1 min-w-0">
+                <h3 className="font-display text-2xl sm:text-3xl text-[#151916] mb-1 leading-snug">
+                  {currentlyReading.title || currentlyReading.id}
+                </h3>
+                <p className="font-editorial text-lg tracking-wide text-[#485048]">
+                  {currentlyReading.author || 'Richard Carlson'}
+                </p>
+              </div>
             </div>
           )}
         </div>
 
-        {/* Reading Log */}
+        {/* Reading Log Card */}
         <div className="md:col-span-1 rounded-3xl bg-[#181D1A] border border-white/10 p-6 sm:p-7 flex flex-col justify-between">
-          <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#9FA89E]">
+          <span className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#A9A196]">
             READING LOG
           </span>
 
@@ -131,97 +139,84 @@ export default function Library() {
       </div>
 
       {/* Horizontally Scrollable Book Shelf */}
-      <div className="mb-8">
-        <p className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#5E665D] mb-4">
-          BOOK SHELF
-        </p>
-
-        <div
-          ref={shelfRef}
-          onScroll={updateScrollState}
-          className="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"
-        >
-          {books.map((book, idx) => (
-            <BookCover key={book.id} book={book} index={idx} />
-          ))}
+      <div className="mb-10">
+        {/* Header Row */}
+        <div className="flex items-baseline justify-between mb-4">
+          <p className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#485048]">
+            BOOK SHELF
+          </p>
+          <p
+            className={`font-mono-tech text-xs tracking-[0.2em] uppercase text-[#485048] transition-opacity duration-300 ${
+              atEnd && atStart ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
+            {atEnd ? '← SCROLL BACK' : 'SCROLL TO VIEW MORE →'}
+          </p>
         </div>
 
-        {/* Progress Bar & PREV / NEXT Controls */}
-        <div className="mt-5 flex items-center gap-6">
+        {/* Shelf Container with Right-Edge Fade */}
+        <div className="relative">
           <div
-            role="slider"
-            tabIndex={0}
-            aria-label="Book shelf scroll progress"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(scrollProgress * 100)}
-            onClick={handleTrackClick}
-            className="relative flex-1 h-[1.5px] bg-[#181D1A]/15 cursor-pointer py-2 -my-2 bg-clip-content"
+            ref={shelfRef}
+            onScroll={updateScrollEdges}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={stopDragging}
+            onMouseLeave={stopDragging}
+            className="flex gap-[20px] overflow-x-auto snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing pb-2"
           >
-            <div className="w-full h-[1.5px] bg-[#181D1A]/15 relative">
-              <div
-                className="absolute top-0 left-0 h-[1.5px] bg-[#B85D3B] transition-all duration-150"
-                style={{ width: `${Math.max(8, scrollProgress * 100)}%` }}
-              />
-            </div>
+            {books.map((book, idx) => (
+              <BookCover key={book.id} book={book} index={idx} />
+            ))}
           </div>
 
-          <div className="flex items-center gap-5 shrink-0">
-            <button
-              type="button"
-              onClick={() => scrollShelfBy(-1)}
-              disabled={!canScrollPrev}
-              className={`font-mono-tech text-xs tracking-[0.22em] uppercase transition-colors ${
-                canScrollPrev
-                  ? 'text-[#151916] hover:text-[#C86442] cursor-pointer'
-                  : 'text-[#5E665D]/40 cursor-default'
-              }`}
-            >
-              ← PREV
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollShelfBy(1)}
-              disabled={!canScrollNext}
-              className={`font-mono-tech text-xs tracking-[0.22em] uppercase transition-colors ${
-                canScrollNext
-                  ? 'text-[#151916] hover:text-[#C86442] cursor-pointer'
-                  : 'text-[#5E665D]/40 cursor-default'
-              }`}
-            >
-              NEXT →
-            </button>
-          </div>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#E6E9E1] to-transparent transition-opacity duration-300 ${
+              atEnd ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
         </div>
       </div>
 
-      {/* Recommendation Box */}
+      {/* Recommendation Section */}
       <form onSubmit={handleSubmit} className="relative">
-        <div className="flex items-center rounded-full bg-[#EFF1EB] border border-[#D1D6C9] p-1.5 pl-5 focus-within:border-[#5E665D] transition-colors">
+        <label
+          htmlFor="book-recommendation"
+          className="block font-mono-tech text-xs tracking-[0.18em] uppercase text-[#485048] mb-2.5 ml-1"
+        >
+          Got a book for me?
+        </label>
+        <div className="flex items-center rounded-full bg-[#EFF1EB] border border-[#D1D6C9] p-1.5 pl-5 focus-within:border-[#485048] transition-colors">
           <input
+            id="book-recommendation"
             type="text"
             value={recommendation}
             onChange={(e) => setRecommendation(e.target.value)}
-            placeholder="recommend me a book or article"
-            aria-label="Recommend a book or article"
-            className="w-full bg-transparent font-editorial text-xl tracking-wide text-[#151916] placeholder:text-[#5E665D] focus:outline-none"
+            placeholder="Suggest a book or article I should read next"
+            className="w-full bg-transparent font-editorial text-xl tracking-wide text-[#151916] placeholder:text-[#485048]/80 focus:outline-none"
           />
           <button
             type="submit"
-            aria-label="Submit recommendation"
-            className="w-10 h-10 shrink-0 rounded-full bg-[#181D1A] hover:bg-[#C86442] text-[#E6EAE2] flex items-center justify-center transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 h-10 shrink-0 rounded-full bg-[#181D1A] hover:bg-[#C86442] text-[#EFF1EB] font-mono-tech text-xs tracking-wider uppercase transition-colors duration-200 cursor-pointer"
           >
             {submitted ? (
-              <Check className="w-4 h-4" />
+              <>
+                <Check className="w-3.5 h-3.5" />
+                <span>Saved</span>
+              </>
             ) : (
-              <ArrowRight className="w-4 h-4" />
+              <>
+                <span>Suggest</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </>
             )}
           </button>
         </div>
 
         {submitted && (
-          <p className="mt-2.5 ml-4 font-editorial text-lg tracking-wide text-[#B85D3B]">
-            Noted — thank you.
+          <p className="mt-2.5 ml-4 font-editorial text-lg tracking-wide text-[#C86442]">
+            Thanks, added to my list.
           </p>
         )}
       </form>

@@ -8,8 +8,10 @@ import ContactSection from './components/ContactSection';
 import BottomPillNavbar from './components/BottomPillNavbar';
 import FogOverlay from './components/FogOverlay';
 import FloatingScrollbar from './components/FloatingScrollbar';
+import { useAwayTitle } from './hooks/useAwayTitle';
 
 export default function App() {
+  useAwayTitle('Anshu Kumar — Developer', 'Come back soon 👋');
   const [fogVisible, setFogVisible] = useState(false);
   const fogTimerRef = useRef(null);
 

@@ -1,7 +1,7 @@
 export const QUICK_LINKS = [
   { label: 'GitHub', href: 'https://github.com/anshukumar' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/anshukumar' },
-  { label: 'Resume', href: '#resume' },
+  { label: 'Resume', href: '/resume.pdf' },
 ];
 
 export const SKILLS = [
@@ -144,6 +144,6 @@ export const SOCIAL_LINKS = [
   { label: 'X', href: 'https://x.com/itsanshu_me', key: 'x' },
   { label: 'GitHub', href: 'https://github.com/anshux-me', key: 'github' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anshuxme/', key: 'linkedin' },
-  { label: 'Resume', href: 'https://drive.google.com/file/d/1OFy3VFIpjWa-ky3mz1nzCdw59-DDRQ_4/view?usp=drive_link', key: 'resume' },
+  { label: 'Resume', href: '/resume.pdf', key: 'resume' },
   { label: 'Email', href: 'mailto:anshukr384@gmail.com', key: 'email' },
 ];

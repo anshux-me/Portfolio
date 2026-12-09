@@ -7,18 +7,18 @@
     "summary": "Football match gameplay analysis tool with different parameters.",
     "overview": "Fluento listens to spoken English in real time, evaluates pacing, filler-word frequency, and phoneme clarity, and delivers calm, actionable feedback without interrupting natural thought.",
     "highlights": [
-      "Streaming Whisper-based transcription with sub-second acoustic chunking.",
+      "Soceer match gameplay analysis tool.",
       "Automated filler-word, pause-ratio, and speech-rate telemetry per session.",
       "Non-intrusive post-turn feedback cards designed to preserve speaking flow."
     ],
     "architecture": "Browser WebRTC audio stream -> FastAPI WebSocket ingestion -> Whisper + prosody feature extractor -> React feedback timeline.",
     "tags": [
       "python",
-      "fastapi",
-      "whisper",
+      "Deepsort",
+      "YOLO v8",
       "react"
     ],
-    "logo": "fluento",
+    "logo": "Stryde",
     "image": "",
     "links": {
       "github": "https://github.com/DiaLabs/Stryde",

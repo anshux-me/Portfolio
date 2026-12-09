@@ -19,8 +19,8 @@ export default function About() {
               <a
                 key={link.label}
                 href={link.href}
-                target={link.href.startsWith('http') ? '_blank' : undefined}
-                rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                target={link.href.startsWith('http') || link.href.endsWith('.pdf') ? '_blank' : undefined}
+                rel={link.href.startsWith('http') || link.href.endsWith('.pdf') ? 'noopener noreferrer' : undefined}
                 className="font-mono-tech text-sm tracking-wide text-[#A9A196] hover:text-[#C86442] transition-colors duration-300"
               >
                 {link.label} ↗
