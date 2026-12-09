@@ -50,7 +50,7 @@ export default function Hero() {
           }}
         >
           {/* Step 1 & 2 — Natural Pen-Writing Reveal for "Anshu Kumar" + Curved Fountain-Pen Arrow */}
-          <div className="absolute -top-20 sm:-top-24 -right-2 sm:right-0 pointer-events-none">
+          <div className="absolute bottom-[calc(100%+4px)] -right-2 sm:right-0 pointer-events-none">
             <svg viewBox="0 0 260 115" className="w-44 sm:w-56 md:w-64 h-auto overflow-visible" fill="none" aria-hidden="true">
               <defs>
                 <mask id="writeNameMask">
@@ -79,7 +79,7 @@ export default function Hero() {
               </g>
 
               <path
-                d="M 148,50 C 134,58 122,74 122,94"
+                d="M 148,48 C 136,55 126,68 125,84"
                 stroke="#C86442"
                 strokeWidth="2.3"
                 strokeLinecap="round"
@@ -87,7 +87,7 @@ export default function Hero() {
                 className="pen-arrow-stem"
               />
               <path
-                d="M 113,84 L 122,96 L 133,85"
+                d="M 117,75 L 125,86 L 135,76"
                 stroke="#C86442"
                 strokeWidth="2.3"
                 strokeLinecap="round"

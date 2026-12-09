@@ -187,18 +187,18 @@ export default function Library() {
         >
           Got a book for me?
         </label>
-        <div className="flex items-center rounded-full bg-[#EFF1EB] border border-[#D1D6C9] p-1.5 pl-5 focus-within:border-[#485048] transition-colors">
+        <div className="flex items-center gap-2 rounded-full bg-[#EFF1EB] border border-[#D1D6C9] p-1.5 pl-4 sm:pl-6 focus-within:border-[#485048] transition-colors">
           <input
             id="book-recommendation"
             type="text"
             value={recommendation}
             onChange={(e) => setRecommendation(e.target.value)}
             placeholder="Suggest a book or article I should read next"
-            className="w-full bg-transparent font-editorial text-xl tracking-wide text-[#151916] placeholder:text-[#485048]/80 focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent py-2.5 font-editorial text-[14px] sm:text-xl tracking-wide text-[#151916] placeholder:text-[#485048]/80 focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-5 h-10 shrink-0 rounded-full bg-[#181D1A] hover:bg-[#C86442] text-[#EFF1EB] font-mono-tech text-xs tracking-wider uppercase transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-5 sm:py-2.5 shrink-0 rounded-full bg-[#181D1A] hover:bg-[#C86442] text-[#EFF1EB] font-mono-tech text-[11px] sm:text-xs tracking-wider uppercase whitespace-nowrap transition-colors duration-200 cursor-pointer"
           >
             {submitted ? (
               <>

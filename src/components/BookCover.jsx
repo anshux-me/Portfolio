@@ -36,7 +36,7 @@ export default function BookCover({ book, index = 0 }) {
   return (
     <CardWrapper
       {...wrapperProps}
-      className="group block snap-start shrink-0 w-[140px] sm:w-[160px] select-none"
+      className="group block snap-start shrink-0 w-[148px] sm:w-[160px] select-none"
     >
       {/* Fixed 240px Cover Slot, bottom-aligned, original aspect ratio */}
       <div className="h-[240px] w-full flex items-end mb-3">
@@ -50,7 +50,7 @@ export default function BookCover({ book, index = 0 }) {
             style={{
               width: 'auto',
               height: 'auto',
-              maxWidth: '160px',
+              maxWidth: '100%',
               maxHeight: '240px',
               borderRadius: '8px',
             }}

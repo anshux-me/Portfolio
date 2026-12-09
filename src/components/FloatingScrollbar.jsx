@@ -93,7 +93,7 @@ export default function FloatingScrollbar() {
     <div
       ref={trackRef}
       aria-hidden="true"
-      className="fixed right-2.5 top-4 bottom-4 z-50 w-3 flex justify-end pointer-events-none select-none"
+      className="fixed right-2.5 top-4 bottom-4 z-50 w-3 hidden md:flex justify-end pointer-events-none select-none"
     >
       <div
         onMouseDown={handleMouseDown}

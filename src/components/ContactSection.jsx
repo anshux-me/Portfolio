@@ -202,7 +202,7 @@ export default function ContactSection() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@itsanshu.me');
+      await navigator.clipboard.writeText('anshukr384@gmail.com');
       setCopied(true);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setCopied(false), 2400);
@@ -497,7 +497,7 @@ export default function ContactSection() {
               href="mailto:hello@itsanshu.me"
               className="text-[#151916] border-b border-[#C6CCB9] hover:border-[#C86442] hover:text-[#C86442] transition-colors pb-0.5"
             >
-              hello@itsanshu.me
+              anshukr384@gmail.com
             </a>
           </p>
 
