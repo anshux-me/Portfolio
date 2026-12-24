@@ -1,6 +1,12 @@
 {
-  "totalRead": 27,
+  "totalRead": 28,
   "books": [
+    {
+      "id": "Wings of fire",
+      "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1588286863i/634583.jpg",
+      "link": "https://www.goodreads.com/en/book/show/634583.Wings_of_Fire",
+      "status": "reading"
+    },
     {
       "id": "Don't sweat the small stuff",
       "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1172378911i/170548.jpg",
