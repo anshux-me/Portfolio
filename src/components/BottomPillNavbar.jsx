@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   AtSign,
@@ -17,7 +18,8 @@ const NAV_SECTIONS = [
   { num: '2', label: 'About', id: 'about' },
   { num: '3', label: 'Projects', id: 'projects' },
   { num: '4', label: 'Library', id: 'library' },
-  { num: '5', label: 'Contact', id: 'contact' },
+  { num: '5', label: 'Travel', to: '/travel' },
+  { num: '6', label: 'Contact', id: 'contact' },
 ];
 
 const SOCIAL_ICONS = {
@@ -94,21 +96,37 @@ export default function BottomPillNavbar({ onNavigate }) {
       {mode === 'menu' && (
         <div className="w-60 rounded-[26px] bg-[#080807] border border-white/10 p-3 shadow-[0_20px_45px_rgba(8,8,7,0.45)]">
           <div className="space-y-1 mb-3">
-            {NAV_SECTIONS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleSectionClick(item.id)}
-                className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-left text-[#EDE6DA] hover:bg-white/10 hover:text-[#C86442] transition-colors cursor-pointer"
-              >
-                <span className="font-mono-tech text-xs text-[#9FA89E]">
-                  {item.num}
-                </span>
-                <span className="font-editorial text-xl tracking-wide">
-                  {item.label}
-                </span>
-              </button>
-            ))}
+            {NAV_SECTIONS.map((item) =>
+              item.to ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  onClick={() => setMode('pill')}
+                  className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-left text-[#EDE6DA] hover:bg-white/10 hover:text-[#C86442] transition-colors"
+                >
+                  <span className="font-mono-tech text-xs text-[#9FA89E]">
+                    {item.num}
+                  </span>
+                  <span className="font-editorial text-xl tracking-wide">
+                    {item.label}
+                  </span>
+                </Link>
+              ) : (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSectionClick(item.id)}
+                  className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-left text-[#EDE6DA] hover:bg-white/10 hover:text-[#C86442] transition-colors cursor-pointer"
+                >
+                  <span className="font-mono-tech text-xs text-[#9FA89E]">
+                    {item.num}
+                  </span>
+                  <span className="font-editorial text-xl tracking-wide">
+                    {item.label}
+                  </span>
+                </button>
+              ),
+            )}
           </div>
 
           <button

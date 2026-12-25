@@ -1,0 +1,68 @@
+[
+  {
+    "id": "manali",
+    "name": "Manali",
+    "state": "Himachal Pradesh",
+    "lat": 32.2432,
+    "lng": 77.1892,
+    "status": "visited",
+    "date": "2024-06",
+    "note": "Pine fog rolling past old wooden cafes at dawn, with cold glacier water echoing down the valley.",
+    "tag": "travel-manali"
+  },
+  {
+    "id": "rishikesh",
+    "name": "Rishikesh",
+    "state": "Uttarakhand",
+    "lat": 30.0869,
+    "lng": 78.2676,
+    "status": "visited",
+    "date": "2024-10",
+    "note": "Evening bells drifting over the emerald Ganga while everyone paused on the ghats to watch the sky fade.",
+    "tag": "travel-rishikesh"
+  },
+  {
+    "id": "jaipur",
+    "name": "Jaipur",
+    "state": "Rajasthan",
+    "lat": 26.9124,
+    "lng": 75.7873,
+    "status": "visited",
+    "date": "2025-01",
+    "note": "Terracotta courtyards catching warm winter sun, quiet rooftops, and slow cardamom chai above the bazaar.",
+    "tag": "travel-jaipur"
+  },
+  {
+    "id": "spiti",
+    "name": "Spiti Valley",
+    "state": "Himachal Pradesh",
+    "lat": 32.2461,
+    "lng": 78.0349,
+    "status": "wishlist",
+    "why": "High-altitude silence, whitewashed cliffside monasteries, and clear nights where the Milky Way feels close enough to touch.",
+    "bestSeason": "June – September",
+    "doodle": "mountains"
+  },
+  {
+    "id": "ziro",
+    "name": "Ziro Valley",
+    "state": "Arunachal Pradesh",
+    "lat": 27.5449,
+    "lng": 93.8196,
+    "status": "wishlist",
+    "why": "Emerald rice terraces folded between bamboo hills, slow mornings in the mist, and stories from the Apatani villages.",
+    "bestSeason": "September – November",
+    "doodle": "hills"
+  },
+  {
+    "id": "varkala",
+    "name": "Varkala",
+    "state": "Kerala",
+    "lat": 8.7379,
+    "lng": 76.7163,
+    "status": "wishlist",
+    "why": "Red laterite cliffs meeting the Arabian Sea, unhurried bookshops along the edge, and salty monsoon breeze at dusk.",
+    "bestSeason": "October – March",
+    "doodle": "waves"
+  }
+]

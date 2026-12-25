@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import booksData from '../data/books.json';
 import BookCover from './BookCover';
+import EyeFollowButton from './EyeFollowButton';
 
 export default function Library() {
   const [recommendation, setRecommendation] = useState('');
@@ -220,6 +221,18 @@ export default function Library() {
           </p>
         )}
       </form>
+
+      {/* Misty Atlas Entry Button */}
+      <div className="mt-14 sm:mt-16 flex flex-col items-center justify-center gap-3 text-center">
+        <p className="font-handwriting text-2xl text-[#485048]">
+          Beyond the bookshelf — places I&apos;ve wandered &amp; dream of
+        </p>
+        <EyeFollowButton
+          label="Explore Places"
+          to="/travel"
+          ariaLabel="Open Misty Atlas travel page"
+        />
+      </div>
     </section>
   );
 }
