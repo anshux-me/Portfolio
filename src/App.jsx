@@ -11,7 +11,7 @@ import FloatingScrollbar from './components/FloatingScrollbar';
 import { useAwayTitle } from './hooks/useAwayTitle';
 
 export default function App() {
-  useAwayTitle('Anshu— Developer', 'Come back soon 👋');
+  useAwayTitle('Anshu— Developer', 'idle...');
   const [fogVisible, setFogVisible] = useState(false);
   const fogTimerRef = useRef(null);
 

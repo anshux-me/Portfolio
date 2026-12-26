@@ -114,7 +114,7 @@ export default function Library() {
                   {currentlyReading.title || currentlyReading.id}
                 </h3>
                 <p className="font-editorial text-lg tracking-wide text-[#485048]">
-                  {currentlyReading.author || 'Richard Carlson'}
+                  {currentlyReading.author || 'A. P. J. Abdul Kalam'}
                 </p>
               </div>
             </div>
@@ -147,9 +147,8 @@ export default function Library() {
             BOOK SHELF
           </p>
           <p
-            className={`font-mono-tech text-xs tracking-[0.2em] uppercase text-[#485048] transition-opacity duration-300 ${
-              atEnd && atStart ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`font-mono-tech text-xs tracking-[0.2em] uppercase text-[#485048] transition-opacity duration-300 ${atEnd && atStart ? 'opacity-0' : 'opacity-100'
+              }`}
           >
             {atEnd ? '← SCROLL BACK' : 'SCROLL TO VIEW MORE →'}
           </p>
@@ -173,9 +172,8 @@ export default function Library() {
 
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#E6E9E1] to-transparent transition-opacity duration-300 ${
-              atEnd ? 'opacity-0' : 'opacity-100'
-            }`}
+            className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#E6E9E1] to-transparent transition-opacity duration-300 ${atEnd ? 'opacity-0' : 'opacity-100'
+              }`}
           />
         </div>
       </div>
