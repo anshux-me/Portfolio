@@ -4,16 +4,44 @@ import { fetchPlacePhotos } from '../../lib/cloudinary';
 import { WishlistDoodle } from './TravelDoodles';
 import PhotoViewer from './PhotoViewer';
 
-function formatVisitedStatus(ym) {
-  if (!ym || typeof ym !== 'string') return 'VISITED';
+function formatVisitedMonthYear(ym) {
+  if (!ym || typeof ym !== 'string') return '';
   const [year, month] = ym.split('-');
   const monthIdx = Number(month) - 1;
   if (!year || Number.isNaN(monthIdx) || monthIdx < 0 || monthIdx > 11) {
-    return `VISITED ${ym.toUpperCase()}`;
+    return ym;
   }
   const date = new Date(Number(year), monthIdx, 1);
-  const shortMonth = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
-  return `VISITED ${year} — ${shortMonth}`;
+  const monthName = date.toLocaleDateString('en-US', { month: 'long' });
+  return `${monthName} ${year}`;
+}
+
+function normalizeManualPhotos(photos, placeName) {
+  if (!Array.isArray(photos) || photos.length === 0) return [];
+  return photos
+    .map((entry, idx) => {
+      if (typeof entry === 'string' && entry.trim()) {
+        return {
+          id: `local-${idx}-${entry}`,
+          src: entry,
+          thumbSrc: entry,
+          alt: `${placeName} photo ${idx + 1}`,
+        };
+      }
+      if (entry && typeof entry === 'object' && entry.src) {
+        return {
+          id: entry.id || `local-${idx}-${entry.src}`,
+          src: entry.src,
+          srcSet: entry.srcSet,
+          thumbSrc: entry.thumbSrc || entry.src,
+          width: entry.width,
+          height: entry.height,
+          alt: entry.alt || `${placeName} photo ${idx + 1}`,
+        };
+      }
+      return null;
+    })
+    .filter(Boolean);
 }
 
 function HeroPlaceholder({ placeName }) {
@@ -59,6 +87,12 @@ export default function PlaceDetail({
     setViewerIndex(null);
     if (!place || !isVisited) {
       setPhotoState({ status: 'idle', photos: [], error: null });
+      return;
+    }
+
+    const manualPhotos = normalizeManualPhotos(place.photos, place.name);
+    if (manualPhotos.length > 0) {
+      setPhotoState({ status: 'ready', photos: manualPhotos, error: null });
       return;
     }
 
@@ -178,7 +212,17 @@ export default function PlaceDetail({
                 aria-hidden="true"
                 className="h-2.5 w-2.5 rounded-full bg-[#D9784F] border border-[#A94F2B]"
               />
-              <span>{formatVisitedStatus(place.date)}</span>
+              <span>
+                VISITED
+                {place.visited && (
+                  <>
+                    {' · '}
+                    <span className="normal-case tracking-[0.02em]">
+                      {formatVisitedMonthYear(place.visited)}
+                    </span>
+                  </>
+                )}
+              </span>
             </div>
 
             {/* Memory Note (Caveat) */}

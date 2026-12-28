@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import placesData from '../data/places.json';
-import IndiaMap from '../components/travel/IndiaMap';
+import WorldMap from '../components/travel/WorldMap';
 import PlaceListRow from '../components/travel/PlaceListRow';
 import PlaceDetail from '../components/travel/PlaceDetail';
 import {
@@ -214,7 +214,7 @@ export default function TravelPage() {
 
       {/* Right Map Panel (Dark Charcoal #16181A) */}
       <main className="order-1 md:order-2 relative w-full h-[45vh] min-h-[300px] md:h-screen md:flex-1">
-        <IndiaMap
+        <WorldMap
           places={placesData}
           selectedId={selectedId}
           hoveredId={hoveredId}

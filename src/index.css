@@ -163,3 +163,146 @@
 .animate-step-in {
   animation: stepFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* Leaflet travel map styling */
+.travel-leaflet-map.leaflet-container {
+  background: #16181A;
+  font-family: 'Inter', sans-serif;
+}
+
+.travel-leaflet-map .leaflet-control-attribution {
+  background: rgba(22, 24, 26, 0.82);
+  color: rgba(230, 223, 211, 0.85);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-top-left-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.travel-leaflet-map .leaflet-control-attribution a {
+  color: #D9784F;
+  text-decoration: none;
+}
+
+.travel-leaflet-map .leaflet-control-attribution a:hover {
+  text-decoration: underline;
+}
+
+.travel-pin-icon {
+  background: transparent;
+  border: none;
+}
+
+.travel-pin-icon:focus-visible {
+  outline: 2px solid #D9784F;
+  outline-offset: 0px;
+  border-radius: 9999px;
+}
+
+.travel-pin-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.travel-pin-glow {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.travel-pin-visited .travel-pin-glow {
+  background-color: rgba(217, 120, 79, 0.24);
+}
+
+.travel-pin-wishlist .travel-pin-glow {
+  background-color: rgba(62, 100, 117, 0.28);
+}
+
+.travel-pin-dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 200ms ease;
+}
+
+.travel-pin-visited .travel-pin-dot {
+  background-color: #3D231C;
+  border: 1.5px solid #D9784F;
+}
+
+.travel-pin-wishlist .travel-pin-dot {
+  background-color: #1E2A30;
+  border: 1.5px dashed #3E6475;
+}
+
+.travel-pin-btn.is-selected .travel-pin-dot {
+  width: 16px;
+  height: 16px;
+}
+
+.travel-pin-core {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+}
+
+.travel-pin-visited .travel-pin-core {
+  background-color: #F6F1E6;
+}
+
+.travel-pin-wishlist .travel-pin-core {
+  background-color: rgba(246, 241, 230, 0.65);
+}
+
+.travel-pin-label {
+  pointer-events: none;
+  position: absolute;
+  top: calc(50% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(22, 24, 26, 0.88);
+  border: 1px solid rgba(230, 223, 211, 0.14);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #F6F1E6;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.travel-pin-icon:hover .travel-pin-glow,
+.travel-pin-icon:focus-visible .travel-pin-glow,
+.travel-pin-btn.is-active .travel-pin-glow {
+  opacity: 1;
+}
+
+.travel-pin-icon:hover .travel-pin-dot,
+.travel-pin-icon:focus-visible .travel-pin-dot,
+.travel-pin-btn.is-active .travel-pin-dot {
+  transform: scale(1.22);
+}
+
+.travel-pin-icon:hover .travel-pin-label,
+.travel-pin-icon:focus-visible .travel-pin-label,
+.travel-pin-btn.is-active .travel-pin-label {
+  opacity: 1;
+}

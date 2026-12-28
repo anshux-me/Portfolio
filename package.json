@@ -10,12 +10,11 @@
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
-    "d3-geo": "^3.1.2",
+    "leaflet": "^1.9.4",
     "lucide-react": "^0.511.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7",
-    "topojson-client": "^3.1.0"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.7",
