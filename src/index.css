@@ -306,3 +306,25 @@
 .travel-pin-btn.is-active .travel-pin-label {
   opacity: 1;
 }
+
+.travel-country-label-icon {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.travel-country-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: rgba(40, 58, 66, 0.52);
+  background: transparent;
+}

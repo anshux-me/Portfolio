@@ -10,6 +10,17 @@ const MIN_ZOOM = 3;
 const MAX_ZOOM = 18;
 const CARTO_KEY = (import.meta.env.VITE_CARTO_KEY || '').trim();
 
+const COUNTRY_LABELS = [
+  { name: 'INDIA', coords: [22.2, 79.0] },
+  { name: 'PAKISTAN', coords: [30.0, 69.5] },
+  { name: 'CHINA', coords: [35.2, 92.5] },
+  { name: 'NEPAL', coords: [28.4, 84.1] },
+  { name: 'BHUTAN', coords: [27.5, 90.4] },
+  { name: 'BANGLADESH', coords: [23.8, 90.3] },
+  { name: 'MYANMAR', coords: [21.2, 96.2] },
+  { name: 'SRI LANKA', coords: [7.8, 80.7] },
+];
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -111,7 +122,57 @@ export default function WorldMap({
 
     map.attributionControl.setPrefix(false);
 
+    // Custom panes so borders and labels stay strictly below pins
+    const bordersPane = map.createPane('stateBordersPane');
+    bordersPane.style.zIndex = '350';
+    bordersPane.style.pointerEvents = 'none';
+
+    const labelsPane = map.createPane('countryLabelsPane');
+    labelsPane.style.zIndex = '450';
+    labelsPane.style.pointerEvents = 'none';
+
+    // Non-clickable country labels
+    COUNTRY_LABELS.forEach(({ name, coords }) => {
+      L.marker(coords, {
+        pane: 'countryLabelsPane',
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: 'travel-country-label-icon',
+          html: `<span class="travel-country-label" aria-hidden="true">${escapeHtml(name)}</span>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+        }),
+      }).addTo(map);
+    });
+
     mapRef.current = map;
+
+    let cancelled = false;
+    let stateLayer = null;
+
+    import('./india-states.simplified.json')
+      .then((mod) => {
+        if (cancelled || !mapRef.current) return;
+        const geoData = mod.default || mod;
+        if (!geoData || geoData.type !== 'FeatureCollection') return;
+
+        stateLayer = L.geoJSON(geoData, {
+          pane: 'stateBordersPane',
+          interactive: false,
+          style: {
+            color: '#A94F2B',
+            weight: 1,
+            opacity: 0.6,
+            fill: false,
+          },
+        }).addTo(map);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          console.warn('Could not load India state boundaries:', err);
+        }
+      });
 
     const resizeObserver = new ResizeObserver(() => {
       map.invalidateSize({ animate: false });
@@ -119,7 +180,12 @@ export default function WorldMap({
     resizeObserver.observe(containerRef.current);
 
     return () => {
+      cancelled = true;
       resizeObserver.disconnect();
+      if (stateLayer) {
+        stateLayer.remove();
+        stateLayer = null;
+      }
       markersRef.current.clear();
       map.remove();
       mapRef.current = null;
