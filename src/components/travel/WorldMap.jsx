@@ -3,11 +3,12 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 
-const WORLD_CENTER = [20, 20];
-const WORLD_ZOOM = 2;
+const DEFAULT_CENTER = [22.5, 83.8];
+const DEFAULT_ZOOM = 5;
 const FOCUS_ZOOM = 6;
-const MIN_ZOOM = 2;
+const MIN_ZOOM = 3;
 const MAX_ZOOM = 18;
+const CARTO_KEY = (import.meta.env.VITE_CARTO_KEY || '').trim();
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -79,8 +80,8 @@ export default function WorldMap({
     if (!containerRef.current || mapRef.current) return undefined;
 
     const map = L.map(containerRef.current, {
-      center: WORLD_CENTER,
-      zoom: WORLD_ZOOM,
+      center: DEFAULT_CENTER,
+      zoom: DEFAULT_ZOOM,
       minZoom: MIN_ZOOM,
       maxZoom: MAX_ZOOM,
       zoomControl: false,
@@ -99,11 +100,14 @@ export default function WorldMap({
       maxBoundsViscosity: 0.8,
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: MAX_ZOOM,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
-    }).addTo(map);
+    L.tileLayer(
+      `https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png?key=${encodeURIComponent(CARTO_KEY)}`,
+      {
+        maxZoom: MAX_ZOOM,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noreferrer">CARTO</a>',
+      },
+    ).addTo(map);
 
     map.attributionControl.setPrefix(false);
 
@@ -209,9 +213,9 @@ export default function WorldMap({
       }
     } else if (prevId) {
       if (reducedMotion) {
-        map.setView(WORLD_CENTER, WORLD_ZOOM, { animate: false });
+        map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: false });
       } else {
-        map.flyTo(WORLD_CENTER, WORLD_ZOOM, {
+        map.flyTo(DEFAULT_CENTER, DEFAULT_ZOOM, {
           duration: 0.75,
           easeLinearity: 0.25,
         });
