@@ -9,6 +9,7 @@ import {
   FaintMountainLine,
   TitleUnderline,
 } from '../components/travel/TravelDoodles';
+import { useAwayTitle } from '../hooks/useAwayTitle';
 
 function getHashPlaceId(places) {
   const hash = window.location.hash.replace(/^#/, '').trim();
@@ -41,13 +42,7 @@ export default function TravelPage() {
     return idx >= 0 ? idx + 1 : 1;
   }, [selectedPlace]);
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Misty Atlas — Anshu Kumar';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  useAwayTitle('Misty Atlas — Anshu Kumar', 'idle...');
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -48,7 +48,7 @@ export function buildDraftNote({ intent, name, contextLine }) {
   }
 
   lines.push(
-    '',
+
     'Would love to connect when you have a moment.',
     '',
     cleanName
